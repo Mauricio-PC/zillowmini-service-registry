@@ -1,0 +1,21 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: service-registry
+  # lee la config remota desde tu config-server (que ya tienes levantado)
+  config:
+    import: optional:configserver:http://localhost:8888
+
+# Si por alguna razón no puede leer el remoto, estos defaults locales permiten arrancar:
+eureka:
+  client:
+    registerWithEureka: false
+    fetchRegistry: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
